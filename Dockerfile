@@ -1,10 +1,12 @@
-# Utiliser l'image officielle de n8n
-FROM n8nio/n8n:latest
+FROM node:18-alpine
 
-# Dossier de travail
+# Installer n8n globalement
+RUN npm install -g n8n
+
+# Créer le dossier de travail
 WORKDIR /data
 
-# Exposer le port par défaut de n8n
+# Exposer le port 5678
 EXPOSE 5678
 
 # Démarrer n8n
